@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head><title>Topics</title>
+        <link rel="stylesheet" href="styles.css"></head>
+        <body>
+            <div class="container">
+                <h1>Topics</h1>
+                <div id="loading">Loading...</div>
+                <div id="topicsList">
+
+                </div>
+            </div>
+            
+            <script src="api.js"></script>
+            <script>
+                const params=new URLSearchParams(window.location.search);
+                const unit=params.get('unit');
+                async function loadTopics()
+                {
+                    const topics=await fetchAPI(`/learning/units/${unit}/topics/`);
+                    document.getElementById('loading').style.display='none';const list=document.getElementById('topicsList');
+                    topics.forEach(topic=>
+                    {
+                        list.innerHTML += `<div class="course-card-new"><div class="card-body">
+                            <h3>${topic.title}</h3>
+                            <a href="topic-detail.html?topic=${topic.slug}" class="read-more-link">Open Topic</a>
+                        </div>
+                    </div>`})}loadTopics();
+                </script>
+            </body>
+            </html>
